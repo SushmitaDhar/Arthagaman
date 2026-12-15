@@ -1,0 +1,377 @@
+/* ==========================================================
+   Arthagaman: palette, type and custom pages
+   PaperMod loads every file in assets/css/extended/ after its own CSS.
+   ========================================================== */
+
+/* ---------- Palette: moss, mist, rain and ochre sun ---------- */
+:root {
+  --theme: #EEF1EC;        /* page background: mist */
+  --entry: #F7F8F5;        /* cards */
+  --primary: #24453A;      /* titles: moss */
+  --secondary: #4F5F57;    /* dates, meta */
+  --tertiary: #C9D1CB;
+  --content: #2B3530;      /* body text */
+  --code-bg: #E3E8E2;
+  --border: #D5DCD6;
+  --accent: #C6873A;       /* ochre sun */
+  --accent-text: #8A5A1F;  /* ochre dark enough for text */
+  --moss: #24453A;
+  --on-photo: #F4F1EA;
+  --main-width: 760px;
+  --wide-width: 1100px;
+  --radius: 12px;
+}
+
+:root[data-theme="dark"] {
+  --theme: #14231D;
+  --entry: #1C2F27;
+  --primary: #E6ECE6;
+  --secondary: #A9B7AF;
+  --tertiary: #2F4A3E;
+  --content: #D7DFD9;
+  --code-bg: #22362D;
+  --border: #2C433A;
+  --accent: #D9A441;
+  --accent-text: #E2B562;
+}
+
+.list,
+[data-theme="dark"] .list { background: var(--theme); }
+
+/* ---------- Type ---------- */
+body {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+h1, h2, h3,
+.logo a,
+.entry-header h2,
+.page-header h1,
+.post-title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+}
+.page-header h1, .post-title { font-size: 44px; line-height: 1.1; }
+.entry-header h2 { font-size: 26px; line-height: 1.2; }
+.post-content { font-size: 18px; line-height: 1.75; }
+.post-content h2, .post-content h3 { color: var(--primary); }
+.post-content h3 { font-size: 28px; }
+
+/* ---------- Header ---------- */
+.nav { max-width: var(--wide-width); }
+.logo a { font-size: 24px; color: var(--primary); }
+.logo a img { margin-inline-end: 10px; }
+#menu a { font-size: 15px; }
+#menu a:hover, #menu .active { color: var(--accent-text); }
+#menu .active { border-bottom-color: var(--accent); }
+
+/* ---------- Links, quotes, cards ---------- */
+.post-content a {
+  color: var(--primary);
+  box-shadow: none;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.post-content a:hover { color: var(--accent-text); }
+.post-content blockquote { border-inline-start-color: var(--accent); }
+.post-entry { border: 1px solid var(--border); border-radius: var(--radius); }
+.post-entry:hover { border-color: var(--accent); }
+.entry-cover img { border-radius: calc(var(--radius) - 4px); }
+::selection { background: var(--accent); color: #14231D; }
+
+/* ---------- Shared pieces ---------- */
+.ag-eyebrow {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+.ag-h2 {
+  margin: 0 0 22px;
+  font-size: 34px;
+  line-height: 1.15;
+  color: var(--primary);
+}
+.ag-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+.ag-btn--light { background: var(--on-photo); color: #1B2E26; }
+.ag-btn--light:hover { background: #FFFFFF; }
+.ag-btn--ghost { border: 1.5px solid rgba(244, 241, 234, 0.8); color: var(--on-photo); }
+.ag-btn--ghost:hover { background: rgba(244, 241, 234, 0.15); }
+.ag-btn--moss { background: var(--moss); color: #EEF1EC; }
+.ag-btn--moss:hover { background: #1B362D; }
+[data-theme="dark"] .ag-btn--moss { background: var(--accent); color: #14231D; }
+.ag-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--entry);
+  color: var(--primary);
+  font-size: 15px;
+}
+.ag-pill:hover { border-color: var(--accent); color: var(--accent-text); }
+
+/* Wide blocks break out of PaperMod's narrow column */
+.ag-hero, .ag-block, .ag-insta, .ag-latest {
+  width: min(var(--wide-width), calc(100vw - 2 * var(--gap)));
+  margin-inline-start: 50%;
+  transform: translateX(-50%);
+}
+[dir="rtl"] .ag-hero, [dir="rtl"] .ag-block, [dir="rtl"] .ag-insta { transform: translateX(50%); }
+
+/* ---------- Home: hero ---------- */
+.ag-hero {
+  position: relative;
+  min-height: 560px;
+  margin-bottom: 64px;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+.ag-hero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 50%;
+}
+.ag-hero__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(14, 26, 21, 0.82) 0%, rgba(14, 26, 21, 0.45) 45%, rgba(14, 26, 21, 0.05) 80%);
+}
+.ag-hero__text {
+  position: relative;
+  padding: 48px;
+  max-width: 640px;
+  color: var(--on-photo);
+}
+.ag-hero__mark { display: block; width: 64px; height: 64px; margin-bottom: 18px; }
+.ag-hero h1 {
+  margin: 0;
+  font-size: 72px;
+  line-height: 1;
+  color: var(--on-photo);
+}
+.ag-hero__tag {
+  margin: 12px 0 0;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #E9D3A8;
+}
+.ag-hero__lede { margin: 16px 0 0; font-size: 18px; line-height: 1.6; color: var(--on-photo); }
+.ag-hero__buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+
+/* ---------- Home: regions ---------- */
+.ag-block { margin-bottom: 64px; }
+.ag-regions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.ag-region {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 380px;
+  border-radius: 16px;
+  overflow: hidden;
+  color: var(--on-photo);
+  text-decoration: none;
+}
+.ag-region img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.ag-region:hover img { transform: scale(1.04); }
+.ag-region__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(14, 26, 21, 0.88) 0%, rgba(14, 26, 21, 0.35) 55%, rgba(14, 26, 21, 0) 85%);
+}
+.ag-region__text { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 24px; }
+.ag-region__name { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: 30px; line-height: 1.1; }
+.ag-region__blurb { font-size: 15px; line-height: 1.55; color: #E6E9E4; }
+.ag-region__count {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #E9C27A;
+}
+
+/* ---------- Home: featured ---------- */
+.ag-featured {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.ag-card {
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.ag-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.ag-card__link { display: block; color: inherit; text-decoration: none; }
+.ag-card__img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.ag-card__body { padding: 18px 20px 22px; }
+.ag-card__cat {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+.ag-card__title { margin: 0 0 8px; font-size: 24px; line-height: 1.2; color: var(--primary); }
+.ag-card__desc { margin: 0; font-size: 15px; line-height: 1.55; color: var(--secondary); }
+
+/* ---------- Home: Instagram ---------- */
+.ag-insta {
+  margin-bottom: 64px;
+  padding: 36px;
+  border-radius: 20px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+}
+.ag-insta__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.ag-insta__head .ag-h2 { margin: 0; }
+.ag-insta__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.ag-insta__grid a { display: block; border-radius: 10px; overflow: hidden; }
+.ag-insta__grid img { display: block; width: 100%; height: auto; transition: transform 0.4s; }
+.ag-insta__grid a:hover img { transform: scale(1.03); }
+
+/* ---------- Home: latest list heading ---------- */
+.ag-latest {
+  max-width: calc(var(--main-width));
+  width: 100%;
+  margin: 0 0 22px;
+  transform: none;
+  scroll-margin-top: 24px;
+}
+
+/* ---------- About ---------- */
+.ag-about__hero { text-align: center; padding: 24px 0 32px; }
+.ag-about__mark { display: block; width: 120px; height: 120px; margin: 0 auto 18px; }
+.ag-about__title { margin: 0; font-size: 52px; line-height: 1.05; color: var(--primary); }
+.ag-about__summary {
+  max-width: 560px;
+  margin: 14px auto 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 24px;
+  line-height: 1.4;
+  color: var(--secondary);
+}
+.ag-about__body { padding-top: 28px; border-top: 1px solid var(--border); }
+.ag-about__body strong { color: var(--primary); }
+.ag-about__name {
+  margin: 56px 0 0;
+  padding: 36px;
+  border-radius: 20px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+.ag-about__name p:not(.ag-eyebrow) { margin: 0 auto; max-width: 520px; color: var(--secondary); line-height: 1.6; }
+.ag-seals {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ag-seals li { display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 14px; color: var(--secondary); }
+.ag-seals img { width: 112px; height: 112px; }
+.ag-about__next { margin: 56px 0 24px; text-align: center; }
+.ag-about__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.ag-about__insta { margin-top: 22px; color: var(--secondary); }
+.ag-about__insta a { color: var(--primary); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+
+/* ---------- Phones and small tablets ---------- */
+@media (max-width: 860px) {
+  .ag-regions, .ag-featured { grid-template-columns: minmax(0, 1fr); }
+  .ag-region { min-height: 300px; }
+  .ag-insta__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .ag-hero { min-height: 540px; border-radius: 16px; margin-bottom: 48px; }
+  .ag-hero__text { padding: 28px 22px; }
+  .ag-hero h1 { font-size: 52px; }
+  .ag-hero__lede { font-size: 16px; }
+  .ag-h2 { font-size: 28px; }
+  .ag-block, .ag-insta { margin-bottom: 48px; }
+  .ag-insta { padding: 22px; }
+  .page-header h1, .post-title { font-size: 34px; }
+  .ag-about__title { font-size: 40px; }
+  .ag-about__name { padding: 26px 18px; }
+  .post-content { font-size: 17px; }
+}
+
+/* ---------- Story lists: photo beside text ---------- */
+.post-entry {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  column-gap: 24px;
+  align-items: start;
+  padding: 18px;
+}
+.post-entry .entry-cover {
+  grid-column: 1;
+  grid-row: 1 / span 4;
+  margin: 0;
+}
+.post-entry .entry-cover img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.post-entry .entry-header,
+.post-entry .entry-content,
+.post-entry .entry-footer { grid-column: 2; }
+.post-entry .entry-header h2 { margin-top: 2px; }
+.post-entry .entry-content { margin: 6px 0 10px; }
+.post-entry .entry-content p { -webkit-line-clamp: 3; }
+@media (max-width: 600px) {
+  .post-entry { grid-template-columns: minmax(0, 1fr); padding: 14px; }
+  .post-entry .entry-cover { grid-row: auto; margin-bottom: 12px; }
+  .post-entry .entry-header,
+  .post-entry .entry-content,
+  .post-entry .entry-footer { grid-column: 1; }
+}

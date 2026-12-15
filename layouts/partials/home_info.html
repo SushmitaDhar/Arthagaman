@@ -1,0 +1,93 @@
+{{- /*
+  Arthagaman homepage.
+  Replaces PaperMod's home_info partial. PaperMod shows it above the list
+  of latest posts on page 1 of the homepage when params.homeInfoParams is set.
+*/ -}}
+{{- $insta := site.Params.instagram.handle | default "" }}
+
+<section class="ag-hero" aria-labelledby="ag-hero-title">
+  <img class="ag-hero__img" src="{{ "images/home/hero-dawki.jpg" | relURL }}"
+       alt="A wooden boat resting on the still, clear water of the Umngot river at Dawki, with green hills behind"
+       width="2000" height="1500" fetchpriority="high">
+  <div class="ag-hero__shade" aria-hidden="true"></div>
+  <div class="ag-hero__text">
+    <img class="ag-hero__mark" src="{{ "logo-icon.svg" | relURL }}" alt="" width="64" height="64">
+    <h1 id="ag-hero-title">{{ site.Params.homeInfoParams.Title | default site.Title }}</h1>
+    <p class="ag-hero__tag">A journey towards meaning</p>
+    <p class="ag-hero__lede">Slow stories from the quiet corners of India, one place and one pause at a time.</p>
+    <div class="ag-hero__buttons">
+      <a class="ag-btn ag-btn--light" href="#ag-latest">Read the stories</a>
+      <a class="ag-btn ag-btn--ghost" href="{{ "about/" | relURL }}">Why Arthagaman</a>
+    </div>
+  </div>
+</section>
+
+<section class="ag-block" aria-labelledby="ag-regions-title">
+  <p class="ag-eyebrow">Three journeys</p>
+  <h2 id="ag-regions-title" class="ag-h2">Where the stories come from</h2>
+  <div class="ag-regions">
+    {{- range site.Params.regions }}
+    {{- $count := 0 }}
+    {{- with site.GetPage (printf "/categories/%s" (.category | urlize)) }}{{ $count = len .Pages }}{{ end }}
+    <a class="ag-region" href="{{ .url | relURL }}">
+      <img src="{{ .image | relURL }}" alt="" loading="lazy">
+      <span class="ag-region__shade" aria-hidden="true"></span>
+      <span class="ag-region__text">
+        <span class="ag-region__name">{{ .name }}</span>
+        <span class="ag-region__blurb">{{ .blurb }}</span>
+        <span class="ag-region__count">
+          {{- if gt $count 0 }}{{ $count }} {{ cond (eq $count 1) "story" "stories" }}{{ else }}Stories coming soon{{ end -}}
+        </span>
+      </span>
+    </a>
+    {{- end }}
+  </div>
+</section>
+
+{{- $posts := where site.RegularPages "Section" "in" site.Params.mainSections }}
+{{- $featured := where $posts "Params.featured" true }}
+{{- if not $featured }}{{ $featured = $posts }}{{ end }}
+{{- $featured = first 3 $featured }}
+{{- with $featured }}
+<section class="ag-block" aria-labelledby="ag-featured-title">
+  <p class="ag-eyebrow">Start here</p>
+  <h2 id="ag-featured-title" class="ag-h2">Featured stories</h2>
+  <div class="ag-featured">
+    {{- range . }}
+    <article class="ag-card">
+      <a href="{{ .RelPermalink }}" class="ag-card__link">
+        {{- with .Params.cover.image }}
+        <img class="ag-card__img" src="{{ . | relURL }}" alt="" loading="lazy">
+        {{- end }}
+        <div class="ag-card__body">
+          {{- with .Params.categories }}<p class="ag-card__cat">{{ index . 0 }}</p>{{ end }}
+          <h3 class="ag-card__title">{{ .Title }}</h3>
+          <p class="ag-card__desc">{{ .Description | default .Summary | plainify | truncate 120 }}</p>
+        </div>
+      </a>
+    </article>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+
+{{- if $insta }}
+<section class="ag-insta" aria-labelledby="ag-insta-title">
+  <div class="ag-insta__head">
+    <div>
+      <p class="ag-eyebrow">On Instagram</p>
+      <h2 id="ag-insta-title" class="ag-h2">Little pauses from the road</h2>
+    </div>
+    <a class="ag-btn ag-btn--moss" href="https://www.instagram.com/{{ $insta }}/" rel="noopener" target="_blank">Follow @{{ $insta }}</a>
+  </div>
+  <div class="ag-insta__grid">
+    {{- range slice "durga-puja" "bengali-home" "digboi" "pondicherry" }}
+    <a href="https://www.instagram.com/{{ $insta }}/" rel="noopener" target="_blank" aria-label="Arthagaman on Instagram">
+      <img src="{{ printf "images/instagram/%s.jpg" . | relURL }}" alt="" loading="lazy" width="640" height="800">
+    </a>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+
+<h2 id="ag-latest" class="ag-h2 ag-latest">Latest stories</h2>

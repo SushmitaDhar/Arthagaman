@@ -1,0 +1,43 @@
+{{- define "main" }}
+{{- $insta := site.Params.instagram.handle | default "" }}
+
+<article class="ag-about">
+  <header class="ag-about__hero">
+    <img class="ag-about__mark" src="{{ "logo-mark.svg" | relURL }}" alt="" width="120" height="120">
+    <p class="ag-eyebrow">About</p>
+    <h1 class="ag-about__title">{{ .Title }}</h1>
+    {{- with .Params.summary }}
+    <p class="ag-about__summary">{{ . }}</p>
+    {{- end }}
+  </header>
+
+  <div class="post-content ag-about__body">
+    {{ .Content }}
+  </div>
+
+  <section class="ag-about__name" aria-labelledby="ag-name-title">
+    <p class="ag-eyebrow">One name, many scripts</p>
+    <h2 id="ag-name-title" class="ag-h2">Arthagaman, wherever the road goes</h2>
+    <p>The seal changes with the place, so that every reader can find the name in their own letters.</p>
+    <ul class="ag-seals">
+      <li><img src="{{ "images/seals/seal-hindi.png" | relURL }}" alt="Arthagaman seal with the Devanagari letter A" width="120" height="120" loading="lazy"><span>Devanagari</span></li>
+      <li><img src="{{ "images/seals/seal-bengali.png" | relURL }}" alt="Arthagaman seal with the Bengali letter A" width="120" height="120" loading="lazy"><span>Bengali and Assamese</span></li>
+      <li><img src="{{ "images/seals/seal-tamil.png" | relURL }}" alt="Arthagaman seal with the Tamil letter A" width="120" height="120" loading="lazy"><span>Tamil</span></li>
+    </ul>
+  </section>
+
+  <section class="ag-about__next" aria-labelledby="ag-next-title">
+    <h2 id="ag-next-title" class="ag-h2">Begin with a place</h2>
+    <div class="ag-about__links">
+      {{- range site.Params.regions }}
+      <a class="ag-pill" href="{{ .url | relURL }}">{{ .name }}</a>
+      {{- end }}
+      <a class="ag-pill" href="{{ "posts/" | relURL }}">All stories</a>
+    </div>
+    {{- if $insta }}
+    <p class="ag-about__insta">Between stories, I share quieter moments on Instagram:
+      <a href="https://www.instagram.com/{{ $insta }}/" rel="noopener" target="_blank">@{{ $insta }}</a></p>
+    {{- end }}
+  </section>
+</article>
+{{- end }}

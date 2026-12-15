@@ -3,30 +3,95 @@ locale = 'en-us'
 title = 'Arthagaman'
 theme = "PaperMod"
 
-# This replaces the old paginate command perfectly!
 [pagination]
-    pagerSize = 5
+    pagerSize = 6
 
 [params]
-    description = "Discovering the Soul of India"
+    description = "A journey towards meaning. Slow stories from the quiet corners of India."
     defaultTheme = "auto"
+    mainSections = ["posts"]
 
     # Keeps all posts in clean, uniform boxes
     DisableSpecialLargeFeatured = true
     CoverOpts.card = true
+    ShowReadingTime = true
+    ShowBreadCrumbs = true
 
-    # Keep this off so we can create a custom landing page in Step 2!
+    # The homepage is now built by layouts/partials/home_info.html.
+    # Profile mode must stay off for it to show.
     [params.profileMode]
-        enabled = true
-        title = "Welcome to Arthagaman"
-        subtitle = "Discovering the soul of India"
+        enabled = false
+
+    # Turns on the custom homepage. The words below are used in the hero.
+    [params.homeInfoParams]
+        Title = "Arthagaman"
+        Content = "A journey towards meaning. Slow stories from the quiet corners of India, one place and one pause at a time."
+
+    # Header logo
+    [params.label]
+        text = "Arthagaman"
+        icon = "/logo-icon.svg"
+        iconHeight = 30
+
+    # Browser tab and phone icons
+    [params.assets]
+        favicon = "/favicon.ico"
+        favicon16x16 = "/favicon-16x16.png"
+        favicon32x32 = "/favicon-32x32.png"
+        apple_touch_icon = "/apple-touch-icon.png"
+        safari_pinned_tab = "/logo-icon.svg"
+        theme_color = "#24453A"
+
+    # Instagram. Put your handle here (without the @) to show the
+    # Instagram section on the homepage and About page.
+    # Example: handle = "arthagaman"
+    [params.instagram]
+        handle = ""
+
+    # The three journeys on the homepage. "category" must match the
+    # categories you write in each post's front matter.
+    [[params.regions]]
+        name = "The Northeast"
+        category = "The Northeast"
+        url = "/categories/the-northeast/"
+        image = "/images/home/region-northeast.jpg"
+        blurb = "Clouds, root bridges and rain-washed hills, from Meghalaya to my hometown in Assam."
+
+    [[params.regions]]
+        name = "Bengal"
+        category = "Bengal"
+        url = "/categories/bengal/"
+        image = "/images/home/region-bengal.jpg"
+        blurb = "Old homes, slow afternoons and the festivals that light up Kolkata."
+
+    [[params.regions]]
+        name = "Southern Stories"
+        category = "Southern Stories"
+        url = "/categories/southern-stories/"
+        image = "/images/home/region-south.jpg"
+        blurb = "Sunlit lanes and yellow walls in Pondicherry, with more of the South to come."
 
 [[menu.main]]
-    name = "Home"
+    name = "Stories"
     url = "/posts/"
-    weight = 7
+    weight = 1
+
+[[menu.main]]
+    name = "Northeast"
+    url = "/categories/the-northeast/"
+    weight = 2
+
+[[menu.main]]
+    name = "Bengal"
+    url = "/categories/bengal/"
+    weight = 3
+
+[[menu.main]]
+    name = "South"
+    url = "/categories/southern-stories/"
+    weight = 4
 
 [[menu.main]]
     name = "About"
     url = "/about/"
-    weight = 10
+    weight = 5
