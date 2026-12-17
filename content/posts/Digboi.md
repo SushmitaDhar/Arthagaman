@@ -16,13 +16,13 @@ Most people know Digboi as a footnote in a history textbook—the place where oi
 
 Living here taught me that nature doesn't rush to prove its point.
 
-I remember watching the sky turn heavy over the endless emerald paddy fields that stretch outside the town center. The horizon in Upper Assam doesn't demand your attention with dramatic peaks; it pulls you in with its sheer, flat vastness. The areca palms stand tall and thin against the evening light, swaying gently in a rhythm that dictates the pace of life here. In a world obsessed with moving fast, my hometown stands as a stubborn, beautiful reminder that there is immense dignity in standing still.
+I remember watching the sky turn heavy over the endless emerald paddy fields that stretch outside the town center. The horizon in Upper Assam doesn't demand your attention with dramatic peaks; it pulls you in with its sheer, flat vastness. The trees stand tall and thin against the evening light, swaying gently in a rhythm that dictates the pace of life here. In a world obsessed with moving fast, my hometown stands as a stubborn, beautiful reminder that there is immense dignity in standing still.
 
 ### Textures of a Lived Reality
 
 The essence of this region isn't found in sightseeing. It is found in the sensory details that you only truly notice when you slow down and let the environment speak.
 
-It is the visual contrast of an old, rain-slicked road cutting through the thick, green canopy of the Dehing Patkai region, reflecting the sky like a dark mirror. It is the specific warmth that radiates from a cup of strong Assam tea while watching the monsoon clouds roll in over the hills. It is the sight of handwoven local fabrics, their geometric lines holding generations of stories, sitting quietly in a small corner of a bustling weekly market.
+It is the visual contrast of an old, rain-slicked road cutting through the thick, green canopy of the region, reflecting the sky like a dark mirror. It is the specific warmth that radiates from a cup of strong Assam tea while watching the monsoon clouds roll in over the hills. It is the sight of handwoven local fabrics, their geometric lines holding generations of stories, sitting quietly in a small corner of a bustling weekly market.
 
 We are often taught to look for meaning in grand achievements or far-off destinations. But being back here reminds me that the most profound peace is often hidden in the mundane moments we usually overlook.
 
