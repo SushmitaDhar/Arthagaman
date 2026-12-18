@@ -3,7 +3,7 @@ title: "NohKaLikai: The Leap of the Spirit"
 date: 2026-03-27
 description: "Standing at the edge of India's tallest plunge waterfall."
 cover:
-    image: "/NohkalikaiFalls.jpeg"
+    image: "/NohkalikaiFalls.jpg"
     alt: "NohKaLikai Falls in Meghalaya"
     caption: "The sheer majesty of NohKaLikai."
 tags: ["Meghalaya", "Waterfall", "Nature"]
